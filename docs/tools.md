@@ -12,7 +12,7 @@ Every tool the plugin gives the agent. How to use them together: [auditing](audi
 | `ds_rules` | the visual-identity rules (when to use what, what we don't do) |
 | `ds_search <keyword>` | public exports, Storybook components/variants **and** tokens matching a keyword — the fastest "do we have a…" |
 | `ds_kit_classes` | the `.pl-*` classes the DS's published kit stylesheet actually defines — the vocabulary a no-build prototype can use |
-| `ds_check <code> [filename]` | lints a snippet with the audit engine (every rule below) → the token / component to use instead, with ΔE for near-miss colors |
+| `ds_check <code> [filename]` | lints a snippet with the audit engine ([every rule](auditing.md)) → the token / component to use instead, with ΔE for near-miss colors |
 | `ds_audit_repo <path> [include] [exclude] [rules] [max_findings]` | audits a **local checkout** (or an onboarded `owner/repo`) for design-system adherence → a 0-100 score and a report split into **DS gaps** vs **consumer fixes**, written as `.md` + `.json` to the plugin data dir |
 | `ds_site_probe_script [script_only]` | the in-page **probe** the agent runs with `browser_eval` on a live site (`browser_open` first) — returns ≤ 30 KB of JSON: computed style usage, text/ground pairs, `:root` vars, DS class usage, landmarks, forms and the page's **repeated UI patterns** |
 | `ds_audit_url <url_or_probe> [rules]` | audits a **live site** — from the probe (rendered truth: colors → nearest token by ΔE, type/radius/spacing/shadow vs the scales, `--pl-*` adoption + token drift, WCAG contrast, unnamed controls) or, as a **static** fallback, from a URL (HTML + stylesheets through the CSS rules) → the same score / lanes / report as `ds_audit_repo` |
