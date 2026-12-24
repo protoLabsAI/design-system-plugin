@@ -659,6 +659,17 @@ _INV_CACHE: tuple[float, tuple, list[str]] | None = None  # (fetched_at, key, na
 _VOCAB_LOCK = threading.Lock()
 _INV_LOCK = threading.Lock()
 _AUDIT_ROOTS: list[str] = []  # plugin setting `audit_roots` — extra dirs ds_audit_repo may read
+# npm packages this design system ships. Published on ds_check's LangChain ``metadata["packages"]``
+# so the host's Preview pick only calls ds_check for a project whose package.json depends on one
+# of them (no metadata = no call). The defaults are what protoContent publishes; they apply ONLY
+# while `repo` is protoContent — another repo's design system never inherits protoLabs' names.
+_DEFAULT_PACKAGES: tuple[str, ...] = (
+    "@protolabsai/ui",               # components
+    "@protolabsai/ui-css",           # no-build kit CSS
+    "@protolabsai/design",           # tokens, --pl-* CSS vars, Tailwind preset
+    "@protolabsai/vitepress-theme",  # VitePress theme built from the tokens (docs sites list only this)
+)
+_PACKAGES: list[str] = list(_DEFAULT_PACKAGES)  # resolved plugin setting `packages` (see _resolve_packages)
 
 
 def _vocab_mod():
@@ -2223,6 +2234,23 @@ def _parse_roots(value) -> list[str]:
     return [str(v).strip() for v in value if str(v).strip()]
 
 
+def _resolve_packages(cfg: dict) -> list[str]:
+    """The npm packages ds_check covers, from the plugin config.
+
+    - ``packages`` present (not None) → used verbatim after parsing; an explicit empty list opts out.
+    - otherwise, ``repo`` absent or the default protoLabsAI/protoContent (case-insensitive,
+      trimmed) → ``_DEFAULT_PACKAGES``;
+    - otherwise (any other repo, a blank one included) → ``[]``."""
+    cfg = cfg or {}
+    if cfg.get("packages") is not None:
+        return _parse_roots(cfg.get("packages"))
+    if "repo" not in cfg or cfg.get("repo") is None:
+        return list(_DEFAULT_PACKAGES)
+    if str(cfg.get("repo")).strip().lower() == _DEFAULTS["repo"].strip().lower():
+        return list(_DEFAULT_PACKAGES)
+    return []
+
+
 def _register_preview_component(registry) -> bool:
     """Register the ``design-preview`` frame component (ADR 0118 D5). True when the host took it."""
     reg = getattr(registry, "register_component", None)
@@ -2241,7 +2269,7 @@ def _register_preview_component(registry) -> bool:
 
 
 def register(registry) -> None:
-    global _EMIT, _AUDIT_ROOTS, _PREVIEWS_ENABLED
+    global _EMIT, _AUDIT_ROOTS, _PACKAGES, _PREVIEWS_ENABLED
     cfg = registry.config or {}
     _EMIT = getattr(registry, "emit", None)
     for k in _DEFAULTS:
@@ -2252,6 +2280,9 @@ def register(registry) -> None:
             v = cfg.get(k)
             _CFG[k] = "" if v is None else str(v)
     _AUDIT_ROOTS = _parse_roots(cfg.get("audit_roots"))
+    # Recomputed on every register() — a reload that repoints `repo` must drop protoLabs' names.
+    _PACKAGES = _resolve_packages(cfg)
+    ds_check.metadata = {**(ds_check.metadata or {}), "packages": list(_PACKAGES)}
     # View PAGE: public /plugins/design-system (ungated) — iframe nav carries no bearer.
     registry.register_router(_build_view_router(), prefix="/plugins/design-system")
     # DATA: gated /api/plugins/design-system — fetched with the handshake token.

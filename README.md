@@ -444,7 +444,23 @@ design-system:
   storybook_url: https://protocontent-storybook.pages.dev   # "" = gallery off
   watch_cron: "0 14 * * *"   # "" = watch off
   audit_roots: []            # extra dirs ds_audit_repo may read (onboarding root + projects always allowed)
+  # packages: [...]          # npm packages ds_check covers — leave unset to use the rule below
 ```
+
+`packages` lists the npm package names this design system ships. `register()` publishes the
+resolved list on `ds_check`'s LangChain tool metadata (`metadata["packages"]`), and the host only
+offers `ds_check` for a project whose `package.json` depends on one of them — no list, no call, so
+an unrelated app is never linted against these tokens. Resolution (recomputed on every reload):
+
+- `packages` set → used as-is (a list, or a newline/comma string). An explicit empty list opts out.
+- `packages` unset and `repo` is `protoLabsAI/protoContent` (case-insensitive) or unset →
+  protoLabs' packages: `@protolabsai/ui`, `@protolabsai/ui-css`, `@protolabsai/design`,
+  `@protolabsai/vitepress-theme`.
+- `packages` unset and `repo` points anywhere else → none. Another design system never inherits
+  protoLabs' package names; set `packages` to its own.
+
+`packages` is deliberately absent from the manifest's `config:` defaults, so a repointed `repo`
+isn't masked by a declared default list.
 
 `tokens_css_path` is read in preference to `tokens_path` because the **generated CSS is the
 contract**: consumers write `var(--pl-color-brand-lavender)`, and that name is produced by the
