@@ -84,8 +84,9 @@ capabilities:
   # operator's `audit_roots` — never an arbitrary path.
   filesystem: scoped
 
-# Auth: the GitHub contents API is read with GITHUB_TOKEN / GH_TOKEN from the env (protoContent
-# is private). Same token the github plugin uses; no separate plugin secret.
+# Auth: the GitHub contents API is read with GITHUB_TOKEN / GH_TOKEN, or the signed-in `gh` CLI.
+# Optional for a public repo (the default is public; anonymous reads are rate limited), required
+# for a private one. No separate plugin secret.
 
 # The `design-preview` frame component page (ADR 0118 D5). An opaque-origin frame sends no
 # bearer, so the page is auth-exempt; it carries no data (the snapshot comes through the host's

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="t d">
+  <title id="t">Design System</title>
+  <desc id="d">Three panels: color, type and spacing tokens; components built from them; and an audit with a score and a list of fixes.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1226"/><stop offset="1" stop-color="#1b1f45"/></linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+    <style>
+      text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+      .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;fill:#b7bff0}
+      .panel{fill:#161a38;stroke:#2c3263;stroke-width:1.5}
+      .lh{fill:#9aa3d9;font-size:15px;font-weight:600;letter-spacing:.06em}
+      .card{fill:#232852;stroke:#3a4285;stroke-width:1.2}
+      .bar{fill:#3a4285}
+      .ok{fill:#34d399}.warn{fill:#fbbf24}.hot{fill:#f87171}.acc{fill:url(#ac)}
+    </style>
+  </defs>
+  <rect width="1200" height="420" rx="20" fill="url(#bg)"/>
+  <text x="60" y="88" font-size="46" font-weight="700" fill="#fff">Design System</text>
+  <text x="60" y="126" font-size="20" fill="#b7bff0">Tokens, components and rules, read live from the source.</text>
+  <rect x="60" y="142" width="120" height="4" rx="2" class="acc"/>
+  <g transform="translate(60,176)">
+    <rect class="panel" width="340" height="204" rx="12"/><text class="lh" x="20" y="32">TOKENS</text>
+    <rect x="20" y="50" width="52" height="52" rx="10" fill="#7c5cff"/><rect x="82" y="50" width="52" height="52" rx="10" fill="#22d3ee"/><rect x="144" y="50" width="52" height="52" rx="10" class="ok"/><rect x="206" y="50" width="52" height="52" rx="10" class="warn"/><rect x="268" y="50" width="52" height="52" rx="10" class="hot"/>
+    <text x="20" y="154" font-size="38" font-weight="700" fill="#fff">Aa</text><text x="80" y="154" font-size="26" fill="#dfe3ff">Aa</text><text x="122" y="154" font-size="18" fill="#b7bff0">Aa</text>
+    <rect class="bar" x="206" y="126" width="8" height="28" rx="2"/><rect class="bar" x="222" y="126" width="16" height="28" rx="2"/><rect class="bar" x="246" y="126" width="28" height="28" rx="2"/><rect class="bar" x="282" y="126" width="38" height="28" rx="2"/>
+    <text class="mono" x="20" y="186">var(--pl-color-accent)</text>
+  </g>
+  <g transform="translate(430,176)">
+    <rect class="panel" width="340" height="204" rx="12"/><text class="lh" x="20" y="32">COMPONENTS</text>
+    <rect x="20" y="50" width="116" height="40" rx="9" class="acc"/><text x="78" y="76" font-size="16" font-weight="600" fill="#0f1226" text-anchor="middle">Button</text>
+    <rect x="148" y="50" width="100" height="40" rx="9" fill="none" stroke="#7c5cff" stroke-width="1.6"/><text x="198" y="76" font-size="16" font-weight="600" fill="#dfe3ff" text-anchor="middle">Ghost</text>
+    <rect x="264" y="58" width="56" height="26" rx="13" class="ok"/><circle cx="307" cy="71" r="10" fill="#fff"/>
+    <rect class="card" x="20" y="106" width="300" height="78" rx="10"/><circle cx="54" cy="145" r="18" class="acc"/><rect class="bar" x="86" y="126" width="150" height="9" rx="4.5"/><rect class="bar" x="86" y="145" width="206" height="7" rx="3.5"/><rect class="bar" x="86" y="160" width="120" height="7" rx="3.5"/>
+  </g>
+  <g transform="translate(800,176)">
+    <rect class="panel" width="340" height="204" rx="12"/><text class="lh" x="20" y="32">AUDIT</text>
+    <text x="20" y="100" font-size="56" font-weight="700" fill="#fff">86</text><text x="90" y="100" font-size="20" fill="#9aa3d9">/ 100</text>
+    <rect class="bar" x="170" y="80" width="150" height="10" rx="5"/><rect x="170" y="80" width="129" height="10" rx="5" class="ok"/>
+    <circle cx="28" cy="131" r="6" class="hot"/><text class="mono" x="46" y="136">#6366f1 → color token</text>
+    <circle cx="28" cy="157" r="6" class="warn"/><text class="mono" x="46" y="162">13px → size on the scale</text>
+    <circle cx="28" cy="183" r="6" class="ok"/><text class="mono" x="46" y="188">Button: no change</text>
+  </g>
+</svg>

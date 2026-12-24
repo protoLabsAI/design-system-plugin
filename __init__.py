@@ -130,7 +130,7 @@ def _cfg(key: str) -> str:
     return "" if val is None else str(val)
 
 
-# ── GitHub contents API (token-authed; protoContent is private) ───────────────
+# ── GitHub contents API (a token is optional for a public repo) ───────────────
 
 
 _CLI_TOKEN: str | None = None  # resolved once per process; "" = probed and absent

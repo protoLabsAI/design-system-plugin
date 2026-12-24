@@ -460,9 +460,9 @@ def test_tools_are_registered_documented_and_declared():
     reg = src.split("def register(")[1].split("registry.register_tools(")[0]
     for name in ("ds_site_probe_script", "ds_audit_url", "ds_component_gaps"):
         assert f"{name}," in reg, name
-    readme = (ROOT / "README.md").read_text()
+    doc = (ROOT / "docs" / "auditing.md").read_text()
     for name in ("ds_site_probe_script", "ds_audit_url", "ds_component_gaps", "execute_code"):
-        assert name in readme, name
+        assert name in doc, name
     skill = (ROOT / "skills" / "auditing-a-site" / "SKILL.md").read_text()
     assert skill.startswith("---\nname: auditing-a-site\n")
     for step in ("browser_open", "browser_eval", "ds_site_probe_script", "ds_audit_url", "ds_component_gaps", "browser_screenshot",
