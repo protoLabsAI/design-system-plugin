@@ -2237,13 +2237,15 @@ def _parse_roots(value) -> list[str]:
 def _resolve_packages(cfg: dict) -> list[str]:
     """The npm packages ds_check covers, from the plugin config.
 
-    - ``packages`` present (not None) → used verbatim after parsing; an explicit empty list opts out.
-    - otherwise, ``repo`` absent or the default protoLabsAI/protoContent (case-insensitive,
-      trimmed) → ``_DEFAULT_PACKAGES``;
+    - ``packages`` non-empty after parsing → used verbatim, whatever ``repo`` is;
+    - otherwise (unset, or empty/blank: ``[]``, ``""``, only blank entries — clearing the field
+      in Settings saves an empty list, so empty means unset, never opt-out), ``repo`` absent or
+      the default protoLabsAI/protoContent (case-insensitive, trimmed) → ``_DEFAULT_PACKAGES``;
     - otherwise (any other repo, a blank one included) → ``[]``."""
     cfg = cfg or {}
-    if cfg.get("packages") is not None:
-        return _parse_roots(cfg.get("packages"))
+    parsed = _parse_roots(cfg.get("packages"))
+    if parsed:
+        return parsed
     if "repo" not in cfg or cfg.get("repo") is None:
         return list(_DEFAULT_PACKAGES)
     if str(cfg.get("repo")).strip().lower() == _DEFAULTS["repo"].strip().lower():

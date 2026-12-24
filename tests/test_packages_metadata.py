@@ -95,10 +95,11 @@ def test_none_packages_falls_through_to_repo_rule():
     assert _packages_after({"packages": None, "repo": "acme/design"}) == []
 
 
-def test_explicit_empty_packages_opts_out_on_default_repo():
-    assert _packages_after({"packages": []}) == []
-    assert _packages_after({"packages": [], "repo": "protoLabsAI/protoContent"}) == []
-    assert _packages_after({"packages": ""}) == []
+@pytest.mark.parametrize("blank", [[], "", "  \n , ", ["", "  "]])
+def test_empty_or_blank_packages_is_treated_as_unset(blank):
+    assert _packages_after({"packages": blank}) == DEFAULTS
+    assert _packages_after({"packages": blank, "repo": "protoLabsAI/protoContent"}) == DEFAULTS
+    assert _packages_after({"packages": blank, "repo": "acme/design"}) == []
 
 
 def test_reload_recomputes_and_preserves_other_metadata(monkeypatch):

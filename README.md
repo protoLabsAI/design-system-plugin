@@ -452,7 +452,8 @@ resolved list on `ds_check`'s LangChain tool metadata (`metadata["packages"]`), 
 offers `ds_check` for a project whose `package.json` depends on one of them — no list, no call, so
 an unrelated app is never linted against these tokens. Resolution (recomputed on every reload):
 
-- `packages` set → used as-is (a list, or a newline/comma string). An explicit empty list opts out.
+- `packages` set → used as-is (a list, or a newline/comma string). An empty or blank `packages`
+  is treated as unset (clearing the field in Settings saves an empty list).
 - `packages` unset and `repo` is `protoLabsAI/protoContent` (case-insensitive) or unset →
   protoLabs' packages: `@protolabsai/ui`, `@protolabsai/ui-css`, `@protolabsai/design`,
   `@protolabsai/vitepress-theme`.
