@@ -1,6 +1,6 @@
 id: design-system
 name: Design System
-version: 0.16.0
+version: 0.17.0
 
 # The newest host seam this plugin depends on is the FRAME component (ADR 0118 D5:
 # register_component(frame=, reads=), the paired handshake and the host-mediated read channel,
@@ -49,6 +49,10 @@ config:
   # Extra directories ds_audit_repo may read, beyond the host's project-onboarding root and
   # registered projects / work folders (which are always allowed). Empty = only those.
   audit_roots: []
+  # `packages` (the npm packages ds_check covers) is deliberately NOT declared here: if the host
+  # merges these defaults into registry.config, a declared value would make the key always
+  # present, and a repo repointed away from protoContent would keep protoLabs' package names.
+  # Absent, register() resolves it: protoLabs' packages for protoLabsAI/protoContent, none otherwise.
 
 # Settings (ADR 0019) — editable in the console.
 settings:
@@ -57,6 +61,7 @@ settings:
   - {key: storybook_url, label: "Published Storybook URL", type: string, description: "Root of the design system's deployed Storybook — powers the Components gallery. Blank turns the gallery off."}
   - {key: watch_cron, label: "Drift-watch cron (blank = off)", type: string}
   - {key: audit_roots, label: "Extra audit roots", type: string_list, description: "Directories ds_audit_repo may read in addition to the onboarding root and registered projects (one per line)."}
+  - {key: packages, label: "npm packages this design system ships", type: string_list, description: "npm package names a project must depend on for ds_check to lint its picks. Blank uses protoLabs' packages when repo is protoLabsAI/protoContent, and none for any other repo."}
 
 # Declarative transparency (shown in the console).
 capabilities:
