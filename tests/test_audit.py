@@ -693,8 +693,8 @@ def test_ds_audit_repo_is_registered_and_documented():
     manifest = yaml.safe_load((ROOT / "protoagent.plugin.yaml").read_text())
     assert "audit_roots" in manifest["config"]
     assert any(s["key"] == "audit_roots" for s in manifest["settings"])
-    readme = (ROOT / "README.md").read_text()
-    assert "ds_audit_repo" in readme
+    doc = (ROOT / "docs" / "auditing.md").read_text()
+    assert "ds_audit_repo" in doc
     skill = (ROOT / "skills" / "auditing-a-repo" / "SKILL.md").read_text()
     assert skill.startswith("---\nname: auditing-a-repo\n")
     for step in ("onboard_project", "ds_audit_repo", "## Gap", "## Evidence", "## Proposed API", "## Priority", "## Context"):
